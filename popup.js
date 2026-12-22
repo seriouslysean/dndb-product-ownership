@@ -311,13 +311,11 @@ const render = (data) => {
       const missingChildren = (product.children || [])
         .filter(matchesFormat)
         .filter((child) => !child.isOwned);
-      if (missingChildren.length > 0) {
-        for (const child of missingChildren) {
-          const childEl = document.createElement("div");
-          childEl.className = "product__child-missing";
-          childEl.textContent = child.name || "(unnamed)";
-          nameEl.appendChild(childEl);
-        }
+      for (const child of missingChildren) {
+        const childEl = document.createElement("div");
+        childEl.className = "product__child-missing";
+        childEl.textContent = child.name || "(unnamed)";
+        nameEl.appendChild(childEl);
       }
 
       link.appendChild(nameEl);
