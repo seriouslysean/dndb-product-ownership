@@ -16,7 +16,7 @@ npm run format        # oxfmt --write
 npm run format:check  # oxfmt --check
 ```
 
-`scripts/check` runs the CI checks (`npm run lint`, `npm run format:check`, `npm test`) and `.githooks/pre-push` runs it before every push. Enable it once per clone with `git config core.hooksPath .githooks`.
+`scripts/check` runs the CI checks (`npm run lint`, `npm run format:check`, `npm test`) and installs the packages first when they are missing or old. Run it before every push.
 
 ## Architecture
 
