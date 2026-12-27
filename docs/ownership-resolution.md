@@ -6,13 +6,13 @@ How the extension determines complete and partial product ownership.
 
 Three sources run in parallel and return product IDs:
 
-| Source                | Endpoint                                 |
-| --------------------- | ---------------------------------------- |
-| Marketplace customer  | `shopper-customers/.../customers/{id}`   |
-| Account licenses page | `www.dndbeyond.com/account/licenses`     |
-| Order history         | `GetOrderHistory` with offset pagination |
+| Source                | Endpoint                                 | Output                                           |
+| --------------------- | ---------------------------------------- | ------------------------------------------------ |
+| Marketplace customer  | `shopper-customers/.../customers/{id}`   | `c_productsLicensed` IDs                         |
+| Account licenses page | `www.dndbeyond.com/account/licenses`     | First table-cell value from each license row     |
+| Order history         | `GetOrderHistory` with offset pagination | Every `sfccProductId` found in order group items |
 
-Every successful array is merged and deduplicated. A source that cannot run returns `null`; a source that successfully finds no products returns `[]`. Rejected sources are logged and excluded.
+Every successful array is merged and deduplicated. A source that cannot run returns `null`; a source that successfully finds no products returns `[]`. This distinction prevents empty libraries from being mistaken for logged-out users. Rejected sources are logged and excluded.
 
 ## ID Matching
 

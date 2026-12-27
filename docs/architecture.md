@@ -51,13 +51,7 @@ All external HTTP requests go through `bgFetch()`:
 
 ## Ownership Sources
 
-| Source                  | Output                                           |
-| ----------------------- | ------------------------------------------------ |
-| Customer API            | `c_productsLicensed` IDs                         |
-| Account licenses page   | First table-cell value from each license row     |
-| Paginated order history | Every `sfccProductId` found in order group items |
-
-An unavailable source returns `null`; a successful account with no products returns `[]`. This distinction prevents empty libraries from being mistaken for logged-out users.
+The three sources, what each returns, and the difference between an unavailable source and an empty library are in [Source Semantics](./ownership-resolution.md#source-semantics).
 
 ## Triggers
 
@@ -70,7 +64,7 @@ An unavailable source returns `null`; a successful account with no products retu
 
 ## Popup
 
-The popup only reads `chrome.storage.local` and listens to `chrome.storage.onChanged`. Format, publisher, category, search, and dismissed-product filters stay client-side.
+The popup reads `chrome.storage.local`, listens to `chrome.storage.onChanged`, and writes only `FILTER_PREFS` and `DISMISSED`. Format, publisher, category, search, and dismissed-product filters stay client-side.
 
 Masters and sets retain ownership-tagged parts. The popup hides a partially owned product only when all parts relevant to the active format are owned.
 
@@ -89,4 +83,4 @@ Masters and sets retain ownership-tagged parts. The popup hides a partially owne
 
 ## Verification
 
-`npm test` exercises the pure matching and parsing rules. `npm run lint` and `npm run format:check` validate source consistency.
+`npm test` exercises the matching and parsing rules, the search endpoints and pagination, the content script's token messages, and that the service worker loads. `npm run lint` and `npm run format:check` validate source consistency.
