@@ -9,7 +9,7 @@ A buildless Chrome Manifest V3 extension that shows which D&D Beyond marketplace
 ## Commands
 
 ```bash
-npm test              # ownership and parsing tests
+npm test              # ownership, parsing, pagination, content script and worker load tests
 npm run lint          # oxlint (JS) + stylelint (CSS)
 npm run lint:fix      # auto-fix lint issues
 npm run format        # oxfmt --write
